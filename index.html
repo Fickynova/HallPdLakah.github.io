@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#12372d">
+  <title>PD Lakah Permai | Jadwal Badminton</title>
+  <style>
+    :root{--green:#12372d;--green2:#1e5946;--lime:#c8ed77;--bg:#f4f7f4;--ink:#18251f;--muted:#718078;--line:#e1e9e3;--white:#fff;--red:#b94747;--amber:#9b6b19}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    .top{background:var(--green);color:white;padding:18px max(20px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:var(--lime);color:var(--green);display:grid;place-items:center;font-size:23px;font-weight:900}
+    .brand strong{display:block;letter-spacing:.4px}.brand small{color:#c5d8cf;font-size:11px;letter-spacing:1.5px}
+    .admin-btn{border:1px solid #78988a;background:transparent;color:white;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}
+    .hero{background:linear-gradient(115deg,#12372d,#236047);color:white;padding:42px 20px 50px}
+    .hero-inner{max-width:1120px;margin:auto}.eyebrow{color:var(--lime);font-size:12px;font-weight:800;letter-spacing:2px}
+    h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:12px 0;max-width:700px}.hero p{color:#d5e4dc;max-width:620px;line-height:1.65;margin:0}
+    .wrap{max-width:1120px;margin:-22px auto 60px;padding:0 20px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .stat,.panel,.court{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 18px #173b2a0a}
+    .stat{padding:17px 20px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:22px;display:block;margin-top:4px}
+    .panel{margin-top:20px;padding:22px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    h2{font-size:21px;margin:0}.sub{font-size:13px;color:var(--muted);margin:6px 0 0}
+    .datebox{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.datebox label{font-size:13px;color:var(--muted);font-weight:700}
+    input,select{border:1px solid #d6e0d8;border-radius:9px;padding:10px 12px;background:white;color:var(--ink);font:inherit}
+    .legend{display:flex;gap:15px;flex-wrap:wrap;margin:20px 0 14px;font-size:12px;color:var(--muted)}
+    .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.available{background:#e7f5eb;color:#246b3d}.booked{background:#fce9e7;color:#a33d37}.closed{background:#edf0ee;color:#69736d}
+    .courts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.court{padding:16px;min-width:0}.court-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.court-title strong{font-size:15px}
+    .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.slot{border:0;border-radius:8px;padding:10px 4px;font-size:12px;font-weight:800;cursor:default;text-align:center}
+    .slot.available{cursor:default}.slot.booked{cursor:default}.slot.closed{cursor:default}
+    .notice{font-size:12px;color:var(--muted);line-height:1.6;margin:14px 0 0}
+    .admin-panel{display:none}.admin-panel.show{display:block}.admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:15px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;color:var(--muted);font-weight:700}
+    .btn{border:0;border-radius:9px;background:var(--green2);color:white;padding:11px 15px;font-weight:800;cursor:pointer}.btn.secondary{background:#e9f0eb;color:var(--green)}
+    .admin-actions{display:flex;gap:9px;align-items:end;flex-wrap:wrap;margin-top:14px}.footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+    .tag{font-size:10px;padding:5px 8px;border-radius:99px;font-weight:800}.tag.green{background:#e7f5eb;color:#246b3d}
+    @media(max-width:720px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}.courts{grid-template-columns:1fr}.admin-grid{grid-template-columns:1fr 1fr}.panel{padding:17px}.slots{grid-template-columns:repeat(4,1fr)}}
+    @media(max-width:420px){.top{padding:14px 16px}.admin-btn{padding:9px;font-size:12px}.hero{padding:35px 18px 45px}.wrap{padding:0 12px}.admin-grid{grid-template-columns:1fr}.slot{font-size:11px;padding:10px 2px}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><div class="logo">🏸</div><div><strong>PD LAKAH PERMAI</strong><small>BADMINTON HALL</small></div></div>
+    <button class="admin-btn" id="adminToggle">Area Admin</button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">PLAY • MOVE • ENJOY</div>
+      <h1>Jadwalkan permainan badmintonmu.</h1>
+      <p>Lihat ketersediaan empat lapangan PD Lakah Permai. Pilih tanggal dan cek jam bermain yang masih tersedia.</p>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section class="stats">
+      <div class="stat"><span>Total Lapangan</span><strong>4 Lapangan</strong></div>
+      <div class="stat"><span>Member</span><strong>Rp35.000<span style="display:inline;font-size:12px"> / jam</span></strong></div>
+      <div class="stat"><span>Non-member</span><strong>Rp40.000<span style="display:inline;font-size:12px"> / jam</span></strong></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div><h2>Jadwal Lapangan</h2><p class="sub">Pilih tanggal untuk melihat jadwal setiap lapangan.</p></div>
+        <div class="datebox"><label for="date">TANGGAL</label><input type="date" id="date"></div>
+      </div>
+      <div class="legend">
+        <span><i class="dot" style="background:#75bd86"></i>Tersedia</span>
+        <span><i class="dot" style="background:#d77a72"></i>Terisi</span>
+        <span><i class="dot" style="background:#aab4ad"></i>Tutup</span>
+      </div>
+      <div class="courts" id="courts"></div>
+      <p class="notice">Jadwal pada halaman ini merupakan contoh awal. Konfirmasi ketersediaan dan pemesanan melalui admin sebelum datang.</p>
+    </section>
+
+    <section class="panel admin-panel" id="adminPanel">
+      <div class="panel-head"><div><h2>Pengaturan Admin</h2><p class="sub">Ubah status jam pada tanggal yang sedang dipilih.</p></div><span class="tag green">MODE DEMO</span></div>
+      <div class="admin-grid">
+        <div class="field"><label>Lapangan</label><select id="courtSelect"><option>Lapangan 1</option><option>Lapangan 2</option><option>Lapangan 3</option><option>Lapangan 4</option></select></div>
+        <div class="field"><label>Jam</label><select id="timeSelect"></select></div>
+        <div class="field"><label>Status</label><select id="statusSelect"><option value="available">Tersedia</option><option value="booked">Terisi</option><option value="closed">Tutup</option></select></div>
+      </div>
+      <div class="admin-actions"><button class="btn" id="saveStatus">Simpan perubahan</button><button class="btn secondary" id="resetDemo">Reset contoh jadwal</button></div>
+      <p class="notice">Penting: mode demo ini hanya menyimpan perubahan di browser/perangkat ini. Belum ada login aman dan belum tersambung ke Google Sheets, jadi jangan gunakan sebagai sistem operasional sebelum tahap integrasi selesai.</p>
+    </section>
+  </main>
+  <footer class="footer">© <span id="year"></span> PD Lakah Permai · Badminton Hall</footer>
+
+<script>
+  const HOURS = Array.from({length:16},(_,i)=>`${String(i+8).padStart(2,'0')}:00`);
+  const COURTS = ['Lapangan 1','Lapangan 2','Lapangan 3','Lapangan 4'];
+  const dateInput = document.getElementById('date');
+  const today = new Date();
+  const localDate = new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  dateInput.value = localDate;
+  document.getElementById('year').textContent = today.getFullYear();
+  const storageKey = 'pdlakah-demo-schedule-v1';
+  let schedule = JSON.parse(localStorage.getItem(storageKey) || '{}');
+
+  function key(date,court,hour){return `${date}|${court}|${hour}`}
+  function statusAt(date,court,hour){return schedule[key(date,court,hour)] || 'available'}
+  function render(){
+    const date=dateInput.value;
+    document.getElementById('courts').innerHTML=COURTS.map(court=>{
+      const slots=HOURS.map(hour=>{
+        const status=statusAt(date,court,hour);
+        const label=status==='available'?'Tersedia':status==='booked'?'Terisi':'Tutup';
+        return `<div class="slot ${status}" title="${court} ${hour}">${hour}<br><span style="font-size:10px;font-weight:600">${label}</span></div>`;
+      }).join('');
+      return `<article class="court"><div class="court-title"><strong>${court}</strong><span class="tag green">Per jam</span></div><div class="slots">${slots}</div></article>`;
+    }).join('');
+  }
+  HOURS.forEach(h=>document.getElementById('timeSelect').add(new Option(h,h)));
+  dateInput.addEventListener('change',render);
+  document.getElementById('adminToggle').addEventListener('click',()=>{
+    const panel=document.getElementById('adminPanel');
+    panel.classList.toggle('show');
+    document.getElementById('adminToggle').textContent=panel.classList.contains('show')?'Tutup Admin':'Area Admin';
+  });
+  document.getElementById('saveStatus').addEventListener('click',()=>{
+    const k=key(dateInput.value,document.getElementById('courtSelect').value,document.getElementById('timeSelect').value);
+    schedule[k]=document.getElementById('statusSelect').value;
+    localStorage.setItem(storageKey,JSON.stringify(schedule));
+    render();
+    alert('Perubahan tersimpan di browser ini (mode demo).');
+  });
+  document.getElementById('resetDemo').addEventListener('click',()=>{
+    if(confirm('Reset semua perubahan contoh di browser ini?')){
+      schedule={};localStorage.removeItem(storageKey);render();
+    }
+  });
+  render();
+</script>
+</body>
+</html>
